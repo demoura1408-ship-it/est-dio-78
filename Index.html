@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estádio de 78 — Ana Carolina & Isack</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased overflow-x-hidden">
+
+  <!-- Definições dos Escudos SVG (Apenas Mão Esquerda e Mão do Paraguai) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <!-- 1. Escudo Mão Esquerda -->
+    <symbol id="crest-mao-esquerda" viewBox="0 0 300 340">
+      <path d="M150 14 L276 48 C276 196 234 282 150 328 C66 282 24 196 24 48 Z"
+            fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-linejoin="round"/>
+      <!-- Faixa superior cinza-escuro -->
+      <polygon points="28,74 72,74 72,110 28,110 46,92" fill="#323842" stroke="#111111" stroke-width="2"/>
+      <polygon points="272,74 228,74 228,110 272,110 254,92" fill="#323842" stroke="#111111" stroke-width="2"/>
+      <path d="M56 62 Q150 40 244 62 L244 102 Q150 80 56 102 Z" fill="#323842" stroke="#111111" stroke-width="2.5"/>
+      <text x="150" y="84" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#5EF27B" letter-spacing="0.5">MÃO ESQUERDA</text>
+      <!-- Círculo preto central com 5 furos brancos -->
+      <circle cx="150" cy="204" r="76" fill="#000000"/>
+      <circle cx="150" cy="204" r="22" fill="#FFFFFF"/>
+      <circle cx="110" cy="164" r="21" fill="#FFFFFF"/>
+      <circle cx="190" cy="164" r="21" fill="#FFFFFF"/>
+      <circle cx="110" cy="244" r="21" fill="#FFFFFF"/>
+      <circle cx="190" cy="244" r="21" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- 2. Escudo Mão do Paraguai (Cores do Paraguai: #0038A8, #D52B1E, #FFFFFF) -->
+    <symbol id="crest-mao-paraguai" viewBox="0 0 320 320">
+      <defs>
+        <path id="paraguai-text-arc" d="M 48,160 A 112,112 0 1,1 272,160"/>
+      </defs>
+      <!-- Anéis externos -->
+      <circle cx="160" cy="160" r="146" fill="#FFFFFF" stroke="#0038A8" stroke-width="10"/>
+      <circle cx="160" cy="160" r="134" fill="none" stroke="#D52B1E" stroke-width="3" stroke-dasharray="10,6"/>
+      <circle cx="160" cy="160" r="126" fill="none" stroke="#0038A8" stroke-width="2"/>
+      <!-- Texto curvado -->
+      <text font-family="Inter, Arial, sans-serif" font-size="25" font-weight="900" fill="#0038A8" letter-spacing="1.5">
+        <textPath href="#paraguai-text-arc" startOffset="50%" text-anchor="middle">Mão do Paraguai</textPath>
+      </text>
+      <!-- Padrão geométrico central -->
+      <g stroke="#0038A8" stroke-width="1.6" fill="none" opacity="0.85">
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(0 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(25 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(50 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(75 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(100 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(125 160 158)"/>
+        <ellipse cx="160" cy="158" rx="86" ry="34" transform="rotate(150 160 158)"/>
+      </g>
+      <!-- Círculo central -->
+      <circle cx="160" cy="158" r="44" fill="#FFFFFF" stroke="#D52B1E" stroke-width="3"/>
+      <text x="160" y="163" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#0038A8">desde 2024</text>
+      <!-- Asas na base -->
+      <path d="M132 252 C102 246 74 226 56 198 C82 218 108 228 138 232 Z" fill="#D52B1E"/>
+      <path d="M134 264 C106 260 84 244 70 224 C92 238 114 244 138 248 Z" fill="#0038A8"/>
+      <path d="M188 252 C218 246 246 226 264 198 C238 218 212 228 182 232 Z" fill="#D52B1E"/>
+      <path d="M186 264 C214 260 236 244 250 224 C228 238 206 244 182 248 Z" fill="#0038A8"/>
+      <!-- Bola na base -->
+      <circle cx="160" cy="252" r="28" fill="#FFFFFF" stroke="#0038A8" stroke-width="3"/>
+      <polygon points="160,238 172,247 167,261 153,261 148,247" fill="#D52B1E"/>
+      <line x1="160" y1="238" x2="160" y2="224" stroke="#0038A8" stroke-width="2.5"/>
+      <line x1="172" y1="247" x2="186" y2="243" stroke="#0038A8" stroke-width="2.5"/>
+      <line x1="167" y1="261" x2="175" y2="274" stroke="#0038A8" stroke-width="2.5"/>
+      <line x1="153" y1="261" x2="145" y2="274" stroke="#0038A8" stroke-width="2.5"/>
+      <line x1="148" y1="247" x2="134" y2="243" stroke="#0038A8" stroke-width="2.5"/>
+    </symbol>
+  </svg>
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/90 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <a href="#topo" class="flex items-center gap-3 font-black tracking-tight text-lg text-white">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">78</span>
+        <span>Estádio de 78</span>
+      </a>
+      <nav class="flex items-center gap-5 text-sm font-semibold text-slate-300">
+        <a href="#jogadores" class="hover:text-white transition">Jogadores</a>
+        <a href="#estadio" class="hover:text-white transition">O Estádio</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Seção Hero -->
+  <section id="topo" class="relative overflow-hidden py-16 sm:py-24 px-4">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(0,56,168,0.18),_transparent_60%),radial-gradient(ellipse_at_bottom,_rgba(94,242,123,0.08),_transparent_60%)] pointer-events-none"></div>
+    <div class="relative max-w-5xl mx-auto text-center">
+      <p class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-slate-900 text-slate-300 border border-slate-800 mb-6">
+        Arena Oficial
+      </p>
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-5">
+        Estádio de 78
+      </h1>
+      <p class="max-w-2xl mx-auto text-slate-400 text-base sm:text-lg mb-12">
+        Casa oficial dos confrontos entre <strong class="text-blue-400">Mão do Paraguai</strong> e <strong class="text-emerald-400">Mão Esquerda</strong>, com destaque para os protagonistas em campo.
+      </p>
+
+      <!-- Escudos em Destaque -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-14">
+        <div class="flex flex-col items-center">
+          <div class="p-4 rounded-3xl bg-slate-900/80 border border-blue-900/60 shadow-xl shadow-blue-950/30">
+            <svg class="w-32 h-32 sm:w-40 sm:h-40 drop-shadow-lg"><use href="#crest-mao-paraguai"/></svg>
+          </div>
+          <span class="mt-3 text-sm font-extrabold uppercase tracking-wider text-blue-400">Mão do Paraguai</span>
+        </div>
+
+        <span class="text-3xl sm:text-4xl font-black text-slate-600 select-none">VS</span>
+
+        <div class="flex flex-col items-center">
+          <div class="p-4 rounded-3xl bg-slate-900/80 border border-emerald-900/60 shadow-xl shadow-emerald-950/30">
+            <svg class="w-32 h-36 sm:w-40 sm:h-44 drop-shadow-lg"><use href="#crest-mao-esquerda"/></svg>
+          </div>
+          <span class="mt-3 text-sm font-extrabold uppercase tracking-wider text-emerald-400">Mão Esquerda</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Jogadores -->
+  <section id="jogadores" class="py-16 sm:py-20 px-4 bg-slate-900/40 border-y border-slate-800">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Destaques em Campo</p>
+        <h2 class="text-3xl sm:text-4xl font-black text-white">Jogadores</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Card 1: Ana Carolina — Mão do Paraguai -->
+        <article class="card-hover bg-slate-900 border border-blue-900/50 hover:border-blue-500/60 rounded-3xl overflow-hidden shadow-xl">
+          <!-- Barra com as cores do Paraguai -->
+          <div class="h-2.5 bg-gradient-to-r from-[#0038A8] via-white to-[#D52B1E]"></div>
+          <div class="p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#0038A8]/20 border border-[#0038A8]/60 flex items-center justify-center text-2xl sm:text-3xl font-black text-white shadow-inner shrink-0">
+                  AC
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-[#D52B1E]/20 text-red-300 border border-[#D52B1E]/40 mb-1">
+                    Camisa 10
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-black text-white">Ana Carolina</h3>
+                  <p class="text-sm font-semibold text-blue-400 mt-0.5">Mão do Paraguai</p>
+                </div>
+              </div>
+              <svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 drop-shadow-md"><use href="#crest-mao-paraguai"/></svg>
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Referência técnica e liderança dentro de campo no Estádio de 78. Combina visão de jogo apurada, controle de ritmo e passes decisivos vestindo a camisa do <strong>Mão do Paraguai</strong>.
+            </p>
+
+            <!-- Atributos -->
+            <div class="space-y-3 mb-6">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-400">Visão de Jogo</span>
+                  <span class="text-blue-400">94</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-[#0038A8]" style="width: 94%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-400">Precisão no Passe</span>
+                  <span class="text-red-400">91</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-[#D52B1E]" style="width: 91%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-400">Agilidade</span>
+                  <span class="text-slate-200">89</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-slate-300" style="width: 89%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Clube</span>
+              <span class="px-3 py-1 rounded-full font-bold bg-[#0038A8]/25 text-blue-200 border border-[#0038A8]/50">
+                Mão do Paraguai • Desde 2024
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Isack — Mão Esquerda -->
+        <article class="card-hover bg-slate-900 border border-slate-700 hover:border-[#5EF27B]/60 rounded-3xl overflow-hidden shadow-xl">
+          <!-- Barra com as cores do Mão Esquerda -->
+          <div class="h-2.5 bg-gradient-to-r from-[#323842] via-[#5EF27B] to-[#323842]"></div>
+          <div class="p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#323842] border border-[#5EF27B]/50 flex items-center justify-center text-2xl sm:text-3xl font-black text-[#5EF27B] shadow-inner shrink-0">
+                  IS
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-[#5EF27B]/15 text-[#5EF27B] border border-[#5EF27B]/30 mb-1">
+                    Camisa 9
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-black text-white">Isack</h3>
+                  <p class="text-sm font-semibold text-[#5EF27B] mt-0.5">Mão Esquerda</p>
+                </div>
+              </div>
+              <svg class="w-14 h-16 sm:w-16 sm:h-[72px] shrink-0 drop-shadow-md"><use href="#crest-mao-esquerda"/></svg>
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Presença marcante no ataque no Estádio de 78. Destaca-se pela velocidade nas arrancadas, frieza nas conclusões e intensidade constante defendendo o <strong>Mão Esquerda</strong>.
+            </p>
+
+            <!-- Atributos -->
+            <div class="space-y-3 mb-6">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-400">Finalização</span>
+                  <span class="text-[#5EF27B]">93</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-[#5EF27B]" style="width: 93%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-400">Velocidade</span>
+                  <span class="text-emerald-300">92</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-emerald-400" style="width: 92%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-400">Determinação</span>
+                  <span class="text-slate-200">95</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-slate-300" style="width: 95%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Clube</span>
+              <span class="px-3 py-1 rounded-full font-bold bg-[#323842] text-[#5EF27B] border border-[#5EF27B]/40">
+                Mão Esquerda
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Estádio de 78 -->
+  <section id="estadio" class="py-16 sm:py-24 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-slate-900 text-emerald-400 border border-slate-800 mb-3">
+          A Arena
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-black text-white">Estádio de 78</h2>
+        <p class="text-slate-400 mt-3 max-w-2xl mx-auto">
+          Estrutura pensada para grandes jogos, excelente visibilidade em todos os setores e atmosfera única a cada partida.
+        </p>
+      </div>
+
+      <!-- Campo Estilizado em SVG -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-2xl mb-10">
+        <svg viewBox="0 0 800 380" class="w-full h-auto rounded-2xl border border-emerald-500/30 bg-emerald-950" role="img" aria-label="Ilustração estilizada do gramado do Estádio de 78">
+          <!-- Faixas do gramado -->
+          <rect x="0" y="0" width="100" height="380" fill="#065f46" opacity="0.55"/>
+          <rect x="100" y="0" width="100" height="380" fill="#047857" opacity="0.55"/>
+          <rect x="200" y="0" width="100" height="380" fill="#065f46" opacity="0.55"/>
+          <rect x="300" y="0" width="100" height="380" fill="#047857" opacity="0.55"/>
+          <rect x="400" y="0" width="100" height="380" fill="#065f46" opacity="0.55"/>
+          <rect x="500" y="0" width="100" height="380" fill="#047857" opacity="0.55"/>
+          <rect x="600" y="0" width="100" height="380" fill="#065f46" opacity="0.55"/>
+          <rect x="700" y="0" width="100" height="380" fill="#047857" opacity="0.55"/>
+          <!-- Linhas do campo -->
+          <rect x="28" y="24" width="744" height="332" fill="none" stroke="#ecfdf5" stroke-width="3" opacity="0.85"/>
+          <line x1="400" y1="24" x2="400" y2="356" stroke="#ecfdf5" stroke-width="3" opacity="0.85"/>
+          <circle cx="400" cy="190" r="56" fill="none" stroke="#ecfdf5" stroke-width="3" opacity="0.85"/>
+          <circle cx="400" cy="190" r="5" fill="#ecfdf5"/>
+          <!-- Área esquerda -->
+          <rect x="28" y="90" width="112" height="200" fill="none" stroke="#ecfdf5" stroke-width="3" opacity="0.85"/>
+          <rect x="28" y="138" width="44" height="104" fill="none" stroke="#ecfdf5" stroke-width="3" opacity="0.85"/>
+          <path d="M140 150 A46 46 0 0 1 140 230" fill="none" stroke="#ecfdf5" stroke-width="3" opacity="0.85"/>
+          <!-- Área direita -->
+          <rect x="660" y="90" width="112" height="200" fill="none" stroke="#ecfdf5" stroke-width="3" opacity="0.85"/>
+          <rect x="728" y="138" width="44" height="104" fill="none" stroke="#ecfdf5" stroke-width="3" opacity="0.85"/>
+          <path d="M660 150 A46 46 0 0 0 660 230" fill="none" stroke="#ecfdf5" stroke-width="3" opacity="0.85"/>
+          <!-- Nome central discreto -->
+          <rect x="304" y="168" width="192" height="44" rx="12" fill="#020617" opacity="0.72" stroke="#34d399" stroke-width="1.5"/>
+          <text x="400" y="196" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" fill="#ecfdf5" letter-spacing="1">ESTÁDIO DE 78</text>
+        </svg>
+      </div>
+
+      <!-- Cards de Características da Arena -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-black mb-4">
+            01
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-1">Gramado</h3>
+          <p class="text-sm text-slate-400">Superfície nivelada e de alta drenagem para manter a velocidade da bola em qualquer clima.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-black mb-4">
+            02
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-1">Iluminação</h3>
+          <p class="text-sm text-slate-400">Torres de LED de alto desempenho com distribuição uniforme e sem sombras no campo.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 font-black mb-4">
+            03
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-1">Arquibancadas</h3>
+          <p class="text-sm text-slate-400">Capacidade para 7.800 torcedores com visão privilegiada próxima às linhas laterais.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 font-black mb-4">
+            04
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-1">Setor de Visitantes</h3>
+          <p class="text-sm text-slate-400">Acesso organizado, seguro e dedicado para receber as torcidas visitantes com conforto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé Limpo -->
+  <footer class="py-8 px-4 bg-slate-950 border-t border-slate-800 text-center">
+    <p class="text-sm text-slate-500 font-medium">© 2026 Estádio de 78</p>
+  </footer>
+
+</body>
+</html>
